@@ -7,6 +7,7 @@ class RESTHandler(BaseHTTPRequestHandler):
     users = [{"id":1, "name": "Alice"}]
 
     def do_GET(self):
+        print(f"调试路径是：{self.path}")
         if self.path == '/users':
             self.send_json(200, self.users)
         elif self.path.startswith('/users/'):
